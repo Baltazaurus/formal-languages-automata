@@ -1,0 +1,117 @@
+{
+  "titlu": "Castelul Uitat",
+  "descriere": "Un castel parasit. O legenda spune ca cel care aduce potiunea magica pe tronul uitat va fi recunoscut drept stapanul tinutului.",
+
+  "dfa": {
+    "states": [
+      "padure", "poarta", "curte", "turn_nord", "pivnita",
+      "sala_garda", "capela", "biblioteca", "temnita",
+      "turn_sud", "antecamera", "sala_tronului"
+    ],
+    "alphabet": ["nord", "sud", "est", "vest"],
+    "start": "padure",
+    "accept": ["sala_tronului"],
+    "transitions": [
+      { "from": "padure",        "input": "nord", "to": "poarta"        },
+      { "from": "poarta",        "input": "sud",  "to": "padure"        },
+      { "from": "poarta",        "input": "nord", "to": "curte"         },
+      { "from": "curte",         "input": "sud",  "to": "poarta"        },
+      { "from": "curte",         "input": "nord", "to": "sala_garda"    },
+      { "from": "curte",         "input": "est",  "to": "turn_nord"     },
+      { "from": "curte",         "input": "vest", "to": "capela"        },
+      { "from": "turn_nord",     "input": "vest", "to": "curte"         },
+      { "from": "turn_nord",     "input": "sud",  "to": "pivnita"       },
+      { "from": "pivnita",       "input": "nord", "to": "turn_nord"     },
+      { "from": "sala_garda",    "input": "sud",  "to": "curte"         },
+      { "from": "sala_garda",    "input": "nord", "to": "antecamera"    },
+      { "from": "sala_garda",    "input": "est",  "to": "temnita"       },
+      { "from": "sala_garda",    "input": "vest", "to": "biblioteca"    },
+      { "from": "capela",        "input": "est",  "to": "curte"         },
+      { "from": "capela",        "input": "nord", "to": "biblioteca"    },
+      { "from": "biblioteca",    "input": "est",  "to": "sala_garda"    },
+      { "from": "biblioteca",    "input": "sud",  "to": "capela"        },
+      { "from": "temnita",       "input": "vest", "to": "sala_garda"    },
+      { "from": "temnita",       "input": "nord", "to": "turn_sud"      },
+      { "from": "turn_sud",      "input": "sud",  "to": "temnita"       },
+      { "from": "turn_sud",      "input": "nord", "to": "sala_tronului" },
+      { "from": "antecamera",    "input": "sud",  "to": "sala_garda"    },
+      { "from": "antecamera",    "input": "nord", "to": "sala_tronului" },
+      { "from": "sala_tronului", "input": "sud",  "to": "antecamera"    }
+    ]
+  },
+
+  "camere": {
+    "padure": {
+      "descriere": "Esti intr-o padure intunecata. Copacii fosnesc amenintator.",
+      "obiect": null,
+      "mesaj_obiect": null,
+      "cerinta_acces": null
+    },
+    "poarta": {
+      "descriere": "Poarta masiva a castelului. Ferecata cu un lacat ruginit.",
+      "obiect": null,
+      "mesaj_obiect": null,
+      "cerinta_acces": null
+    },
+    "curte": {
+      "descriere": "Curtea castelului. Iarba crescuta, o fantana parasita in centru.",
+      "obiect": null,
+      "mesaj_obiect": null,
+      "cerinta_acces": null
+    },
+    "turn_nord": {
+      "descriere": "Turnul de nord. Scari spiralate duc in sus. Miros de mucegai.",
+      "obiect": null,
+      "mesaj_obiect": null,
+      "cerinta_acces": null
+    },
+    "pivnita": {
+      "descriere": "Pivnita. Butoaie putrezite si o CHEIE ruginita pe jos.",
+      "obiect": "CHEIE",
+      "mesaj_obiect": "Iei cheia ruginita de pe jos.",
+      "cerinta_acces": null
+    },
+    "sala_garda": {
+      "descriere": "Sala garzilor. Mese rastumate, armuri ruginite pe pereti.",
+      "obiect": null,
+      "mesaj_obiect": null,
+      "cerinta_acces": null
+    },
+    "capela": {
+      "descriere": "Capela parasita. Lumina filtrata printr-un vitraliu spart.",
+      "obiect": null,
+      "mesaj_obiect": null,
+      "cerinta_acces": null
+    },
+    "biblioteca": {
+      "descriere": "Biblioteca. Carti putrezite, dar pe un raft o POTIUNE stralucitoare!",
+      "obiect": "POTIUNE",
+      "mesaj_obiect": "Iei potiunea stralucitoare de pe raft.",
+      "cerinta_acces": "CHEIE"
+    },
+    "temnita": {
+      "descriere": "Temnita. Celule goale, zgomote inexplicabile in intuneric.",
+      "obiect": null,
+      "mesaj_obiect": null,
+      "cerinta_acces": null
+    },
+    "turn_sud": {
+      "descriere": "Turnul de sud. De aici se vede intreaga padure. O usa veche duce undeva...",
+      "obiect": null,
+      "mesaj_obiect": null,
+      "cerinta_acces": null
+    },
+    "antecamera": {
+      "descriere": "Antecamera tronului. Usa spre sala e ferecata magic.",
+      "obiect": null,
+      "mesaj_obiect": null,
+      "cerinta_acces": "POTIUNE"
+    },
+    "sala_tronului": {
+      "descriere": "Sala tronului. Tronul gol te priveste in tacere.",
+      "obiect": null,
+      "mesaj_obiect": null,
+      "cerinta_acces": null
+    }
+  }
+}
